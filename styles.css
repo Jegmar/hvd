@@ -1,0 +1,252 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #ffffff;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;   /* better centering on tall/short content */
+}
+
+.container {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;           /* ← increased from 100px? but we'll control individually */
+  max-width: 95%;
+  padding: 30px 15px;  /* breathing room on sides */
+}
+
+.heart-text {
+  color: #000000;
+  font-size: 3.5rem;   /* ← adjusted from 50px → more proportional & readable */
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 0 0 5px #797979;
+  margin-bottom: 40px; /* ← extra space BELOW the text */
+  line-height: 1.1;
+}
+
+.cute-image {
+  max-width: 60%;      /* a bit wider than before */
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  transition: all 0.35s ease;
+  margin-bottom: 50px; /* ← big space BELOW the image → before the button */
+}
+.cute-image7 {
+  max-width: 30%;      /* a bit wider than before */
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  transition: all 0.35s ease;
+  margin-bottom: 50px; /* ← big space BELOW the image → before the button */
+}
+
+.extra-small-cat {
+  max-width: 50% !important;      /* much narrower than normal – adjust to 40% or 60% if needed */
+  width: auto !important;
+  transform: scale(1);          /* shrink by 30% – change to 0.6 or 0.8 for more/less shrink */
+  border-radius: 20px;            /* slightly smaller corners to match size */
+  opacity: 0.9;                   /* optional: slight fade to emphasize it's "defeated" */
+  margin: 30px auto;              /* center it with more vertical space */
+}
+
+.cute-button {
+  background: linear-gradient(135deg, #ff1493, #ff69b4);
+  color: white;
+  font-size: 1.8rem;   /* slightly smaller but still prominent */
+  font-weight: bold;
+  padding: 18px 60px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 
+    0 10px 30px rgba(255, 105, 180, 0.5),
+    inset 0 0 20px rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+/* hover & active effects unchanged */
+.cute-button:hover {
+  transform: translateY(-8px) scale(1.08);
+  box-shadow: 
+    0 20px 50px rgba(255, 105, 180, 0.7),
+    inset 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+.cute-button:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+/* Multi-step switching */
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.hidden {
+  display: none !important;
+  opacity: 0;
+}
+
+.step:not(.hidden) {
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.continue-text {
+  color: #555;                    /* soft gray so it doesn't steal focus */
+  font-size: 1.5rem;              /* small but readable */
+  font-weight: 500;
+  margin: 20px 0 40px 0;          /* space above & below */
+  opacity: 0.9;
+  text-align: center;
+}
+
+/* Optional: make it pulse gently like the text */
+.continue-text {
+  animation: gentle-pulse 4s ease-in-out infinite;
+}
+
+.buttons-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;          /* vertically align buttons nicely */
+  gap: 30px;                    /* space between CONTINUE and EXIT */
+  margin-top: 30px;
+  width: 100%;
+  max-width: 600px;             /* optional: prevent too wide on desktop */
+}
+
+.cute-button {
+  /* common base styles for both buttons */
+  font-weight: bold;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* CONTINUE button – keep normal / big */
+.continue-btn {
+  background: linear-gradient(135deg, #ff69b4, #ff1493);
+  color: white;
+  font-size: 1.8rem;            /* or your preferred size */
+  padding: 16px 50px;           /* normal padding */
+  min-width: 220px;             /* wider */
+  min-height: 60px;             /* taller */
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5);
+}
+
+.continue-btn:hover {
+  transform: translateY(-6px) scale(1.06);
+  box-shadow: 0 20px 50px rgba(255, 105, 180, 0.7);
+}
+
+/* EXIT button – make SMALLER */
+.exit-btn {
+  background: linear-gradient(135deg, #6b7280, #4b5563);
+  color: white;
+  font-size: 1.1rem;            /* smaller text */
+  padding: 8px 28px;           /* much smaller padding → smaller overall */
+  min-width: 120px;             /* narrower */
+  min-height: 42px;             /* shorter height */
+  box-shadow: 0 6px 20px rgba(107, 114, 128, 0.4);
+}
+
+.exit-btn:hover {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 12px 35px rgba(239, 68, 68, 0.5);
+}
+
+.buttons-row1 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;                  /* space between YES and NO */
+  margin-top: 40px;
+  width: 100%;
+  max-width: 700px;
+}
+
+.yes-btn {
+  background: linear-gradient(135deg, #ff69b4, #ff1493);
+  min-width: 180px;
+  padding: 18px 60px;
+  font-size: 1.8rem;
+  transition: all 0.4s ease;
+}
+
+.no-btn {
+  background: linear-gradient(135deg, #6b7280, #4b5563);
+  min-width: 160px;
+  padding: 16px 50px;
+  font-size: 1.5rem;
+  transition: all 0.4s ease;
+}
+
+.no-btn:hover {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.confetti-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* doesn't block clicks on text/cat */
+  overflow: hidden;
+  z-index: 1; /* behind content */
+}
+
+.confetti-piece {
+  position: absolute;
+  border-radius: 50%; /* circles, or remove for squares/rectangles */
+  opacity: 0.9;
+  animation: fall-and-twirl linear forwards;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Fall from bottom up then down – like shooting from poppers */
+@keyframes fall-and-twirl {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  20% {
+    transform: translateY(-60vh) rotate(180deg); /* shoots upward first */
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg); /* falls down + spins */
+    opacity: 0;
+  }
+}
+
+/* Center your cat/text on top */
+.content-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 90%;
+  margin: 0 auto;
+}

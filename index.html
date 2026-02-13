@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wawiiiiiii</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Step 1-->
+    <div class="step" id="step1">
+      <div class="heart-text">
+        Hey there my pretty wawiiiiiii 🤓
+      </div>
+      <img 
+        src="images/cat6.jpg" 
+        alt="My pretty wawiiiiiii moment" 
+        class="cute-image"
+      >
+      <p class="continue-text">Click "ENTER" if you love me 💕</p>
+      <button class="cute-button" onclick="showStep(2)">
+        ENTER
+      </button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step hidden" id="step2">
+      <div class="heart-text">
+         Yeeeeyyy love ko niya 😍🥰
+      </div>
+      <img src="images/cat8.jpg" alt="Second sweet moment" class="cute-image">
+      <p class="continue-text">Click "PROCEED" bro, we're not done yet 😎 </p>
+      <button class="cute-button" onclick="showStep(3)">
+        PROCEED
+      </button>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step hidden" id="step3">
+      <div class="heart-text">
+        I'll give you a chance 🧙‍♂️
+      </div>
+      <img src="images/cat9.jpg" alt="Forever vibe" class="cute-image">
+      <p class="continue-text">
+        Tagaan tika'g chance since no choice man ka sa mga button. <br> <br>
+        Click <span style="font-weight: bold;">"CONTINUE"</span> if you really love me. 
+        Click <span style="font-weight: bold;">"EXIT"</span> if you don't.
+      </p>
+      
+      <div class="buttons-row">
+        <button class="cute-button continue-btn" onclick="showStep(4)">
+          CONTINUE ♡
+        </button>
+          
+        <button class="cute-button exit-btn" onclick="showStep(5)">
+          EXIT 😿
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step hidden" id="step4">
+      <div class="heart-text">
+         Aweeeeee 🥺 I love you moreee 🥰
+      </div>
+      <img src="images/cat10.jpg" alt="Second sweet moment" class="cute-image">
+      <p class="continue-text">Okay serious mode 😐 </p>
+      <button class="cute-button" onclick="showStep(8)">
+        PROCEED
+      </button>
+    </div>
+    
+    <!-- Step 5 -->
+    <div class="step hidden" id="step5">
+      <div class="heart-text">
+         Haha! Izzaprannkkkk! 
+      </div>
+      <img src="images/cat11.jpg" alt="Second sweet moment" class="cute-image">
+      <p class="continue-text">Haha there's no turning back, bro. You have no choice. 😜 </p>
+      <button class="cute-button" onclick="showStep(6)">
+        PROCEED
+      </button>
+    </div>
+    <!-- Step 6 -->
+    <div class="step hidden" id="step6">
+      <div class="heart-text">
+         I'll ask you again, but this time, you don't have a choice. 🫵
+      </div>
+      <img src="images/cat1.jpg" alt="Second sweet moment" class="cute-image7">
+      <p class="continue-text">Do you love me sobra soafer so much?? 🤨 </p>
+      <button class="cute-button" onclick="showStep(7)">
+        YES
+      </button>
+    </div>
+
+    <!-- Step 7 -->
+    <div class="step hidden" id="step7">
+      <div class="heart-text">
+         Aweeeeee 🥺 I love you moreee 🥰
+      </div>
+      <img src="images/cat10.jpg" alt="Second sweet moment" class="cute-image">
+      <p class="continue-text">Okay serious mode 😐 </p>
+      <button class="cute-button" onclick="showStep(8)">
+        PROCEED
+      </button>
+    </div>
+
+    <!-- Step 8 -->
+    <div class="step hidden" id="step8">
+      <div class="heart-text">
+         I have something important to ask you...
+      </div>
+      <img src="images/cat13.jpg" alt="Second sweet moment" class="cute-image">
+      <button class="cute-button" onclick="showStep(9)">
+        PROCEED
+      </button>
+    </div>
+
+    <!-- Step 9 -->
+    <div class="step hidden" id="step9">
+      <!-- In your HTML – add IDs to the elements you want to change -->
+      <div class="heart-text" id="mainMessage">Will you be my valentine?</div>
+      <img id="moodImage" src="images/cat12.jpg" alt="starting mood" class="cute-image">
+      <p class="continue-text">Click "YES"</p>
+      
+      <div class="buttons-row1" id="valentine-buttons">
+        <button class="cute-button yes-btn" id="yesButton" onclick="showStep(10)">
+          YES
+        </button>
+        
+        <button class="cute-button no-btn" id="noButton" onclick="shrinkNoGrowYes()">
+          NO 
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 10 – Real CSS confetti party! -->
+    <div class="step hidden" id="step10">
+      <div class="confetti-container">
+        <!-- Confetti particles will be created here by JS or CSS -->
+      </div>
+
+      <div class="content-center">
+        <div class="heart-text">
+          YEEEEEHEEEEEEEEEYYYYYYYY!!
+        </div>
+        
+        <img 
+          src="https://media.tenor.com/EmZ0N3llkAkAAAAd/baby-cat-dancing-png.gif" 
+          alt="Happy baby cat dancing celebration" 
+          class="cute-gif"
+        >
+        <p class="continue-text">
+          🥳🤩🥳🤩🥳🤩🥳🤩🥳🤩🥳🤩🥳🤩🥳🤩🥳🤩🥳🤩🥳🤩🥳🤩🥳🤩
+        </p>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+
+    // Run confetti only when step 10 becomes visible
+    function createConfetti() {
+      const container = document.querySelector('#step10 .confetti-container');
+      if (!container) return;
+
+      // Clear old confetti if any
+      container.innerHTML = '';
+
+      const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff8000', '#8000ff'];
+
+      for (let i = 0; i < 80; i++) {  // more pieces = more overflowing
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti-piece');
+
+        // Random position, size, color, rotation, animation delay
+        const leftOrRight = Math.random() < 0.5 ? 'left' : 'right';
+        confetti.style.left = leftOrRight === 'left' ? (Math.random() * 30) + 'vw' : (70 + Math.random() * 30) + 'vw';
+        confetti.style.bottom = '0';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.width = (Math.random() * 12 + 6) + 'px';
+        confetti.style.height = confetti.style.width;
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+        confetti.style.animationDelay = Math.random() * 2 + 's';
+        confetti.style.animationDuration = (Math.random() * 4 + 4) + 's'; // 4-8s fall
+
+        container.appendChild(confetti);
+      }
+    }
+    function showStep(stepNumber) {
+      document.querySelectorAll('.step').forEach(step => {
+        step.classList.add('hidden'); 
+      });
+      document.getElementById(`step${stepNumber}`).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Mega confetti explosion on step 10
+      if (stepNumber === 10) {
+        // Burst from bottom-left corner
+        confetti({
+          particleCount: 500,          // more particles = denser party
+          angle: 60,                   // shoots upward-right
+          spread: 80,
+          origin: { x: 0.1, y: 0.95 }, // bottom-left (x:0.1 = 10% from left, y:0.95 = near bottom)
+          colors: ['#ff0000', '#00ff00', '#ffff00', '#ff00ff', '#00ffff', '#ff8000'],
+          ticks: 400,                  // longer flight time
+          gravity: 0.6,                // slower fall for dramatic rain
+          decay: 0.94
+        });
+
+        // Burst from bottom-right corner (symmetrical)
+        confetti({
+          particleCount: 150,
+          angle: 120,                  // shoots upward-left
+          spread: 80,
+          origin: { x: 0.9, y: 0.95 }, // bottom-right
+          colors: ['#ff0000', '#00ff00', '#ffff00', '#ff00ff', '#00ffff', '#ff8000'],
+          ticks: 400,
+          gravity: 0.6,
+          decay: 0.94
+        });
+
+        setInterval(() => {
+                confetti({
+                    particleCount: 500,
+                    angle: 60,
+                    spread: 80,
+                    origin: { x: 0.1, y: 0.95 },
+                    ticks: 400,
+                    gravity: 0.8,
+                    decay: 0.94
+                });
+
+                confetti({
+                    particleCount: 500,
+                    angle: 120,
+                    spread: 80,
+                    origin: { x: 0.9, y: 0.95 },
+                    ticks: 400,
+                    gravity: 0.8,
+                    decay: 0.94
+                });
+            }, 4000);
+      }
+    }
+
+    let noClickCount = 0;
+    const maxClicks = 8;
+
+
+    // At the top of your script (outside functions)
+    const messages = [
+        "Will you be my valentine? 🥺",
+        "Pretty pleaseee? 🐱💕",
+        "I'm begging now... 😿",
+        "Grabe no  gyud? 😿",
+        "Kawawa naman ako... 😿",
+        "Still no? My heart is breaking 💔",
+        "Hmmp",
+        "You monster... 😾"
+    ];
+
+    const images = [
+        "images/cat15.jpg",
+        "images/cat16.jpg",
+        "images/cat4.jpg",
+        "images/cat5.jpg",
+        "images/cat3.jpg",
+        "images/cat14.jpg",
+        "images/cat2.jpg",
+        "images/cat7.jpg"
+    ];
+    const imageStyles = [
+    '',                           // cat15 – normal
+    '',                           // cat16 – normal
+    '',                           // cat4 – normal
+    '',                           // cat5 – normal
+    '',                           // cat3 – normal
+    'extra-small-cat',            // cat14 – normal
+    '',                           // cat2 – normal
+    'extra-small-cat'             // cat7 – special (last one)
+    ];
+
+
+    function shrinkNoGrowYes() {
+        noClickCount++;
+
+        const noBtn   = document.getElementById('noButton');
+        const yesBtn  = document.getElementById('yesButton');
+        const message = document.getElementById('mainMessage');
+        const img     = document.getElementById('moodImage');
+
+        // Change text & image (if we still have content left)
+        if (noClickCount <= messages.length) {
+            const currentIndex = noClickCount - 1;  // 0 for first click, 7 for last
+
+            message.textContent = messages[currentIndex];
+            img.src = images[currentIndex];
+            img.alt = "Mood " + noClickCount;
+
+            // ────────────────────────────────────────────────
+            //   ADD THIS: apply special small class only to the last image
+            // ────────────────────────────────────────────────
+            if (currentIndex === images.length - 1) {  // when it's the last one (cat7.jpg)
+                img.classList.add('extra-small-cat');
+            } else {
+                img.classList.remove('extra-small-cat');  // remove it from previous images
+            }
+        }
+
+        // The shrinking/growing logic (your original code)
+        if (noClickCount >= maxClicks) {
+            noBtn.style.display = 'none';
+            yesBtn.style.fontSize = '3.5rem';
+            yesBtn.style.padding = '25px 80px';
+            
+            // Optional: final dramatic message
+            message.textContent = "Will you be my valentine?! You can't say no to me.";
+            return;
+        }
+
+        const noScale  = 1 - (noClickCount * 0.09);
+        const yesScale = 1 + (noClickCount * 0.12);
+
+        noBtn.style.transform = `scale(${Math.max(noScale, 0.15)})`;
+        noBtn.style.opacity   = Math.max(1 - (noClickCount * 0.08), 0.3);
+
+        yesBtn.style.transform = `scale(${yesScale})`;
+        yesBtn.style.padding   = `${18 + noClickCount*3}px ${50 + noClickCount*8}px`;
+        yesBtn.style.fontSize  = `${1.8 + noClickCount*0.25}rem`;
+    }
+  </script>
+
+</body>
+</html>
